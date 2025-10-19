@@ -159,13 +159,6 @@ class BitVector(AbstractBitVector):
         mask = (1 << self.size) - 1
         self._value = value & mask
 
-    @classmethod
-    def make_constant(cls, value, size=None):
-        if size is None:
-            return cls(value)
-        else:
-            return cls.unsized_t[size](value)
-
     def __hash__(self):
         return hash(self._value)
 
@@ -206,9 +199,6 @@ class BitVector(AbstractBitVector):
 
     @property
     def num_bits(self):
-        return self.size
-
-    def __len__(self):
         return self.size
 
     # Note: In concat(x, y), the MSB of the result is the MSB of x.
@@ -258,14 +248,6 @@ class BitVector(AbstractBitVector):
         return type(self).unsized_t[1](self.as_uint() == other.as_uint())
 
     @bv_cast
-    def bveq(self, other):
-        return self.get_family().Bit(self.as_uint() == other.as_uint())
-
-    @bv_cast
-    def bvult(self, other):
-        return self.get_family().Bit(self.as_uint() < other.as_uint())
-
-    @bv_cast
     def bvslt(self, other):
         return self.get_family().Bit(self.as_sint() < other.as_sint())
 
@@ -313,13 +295,6 @@ class BitVector(AbstractBitVector):
             return type(self)((1 << self.size) - 1)
         return type(self)(self.as_uint() // other)
 
-    @bv_cast
-    def bvurem(self, other):
-        other = other.as_uint()
-        if other == 0:
-            return self
-        return type(self)(self.as_uint() % other)
-
     # bvumod
 
     @bv_cast
@@ -333,21 +308,18 @@ class BitVector(AbstractBitVector):
     def bvsrem(self, other):
         other = other.as_sint()
         return type(self)(self.as_sint() % other)
-
-    # bvsmod
-    def __invert__(self): return self.bvnot()
     def __and__(self, other): return self.bvand(other)
     def __or__(self, other): return self.bvor(other)
     def __xor__(self, other): return self.bvxor(other)
-
-    def __lshift__(self, other): return self.bvshl(other)
     def __rshift__(self, other): return self.bvlshr(other)
 
     def __neg__(self): return self.bvneg()
     def __add__(self, other): return self.bvadd(other)
     def __sub__(self, other): return self.bvsub(other)
     def __mul__(self, other): return self.bvmul(other)
-    def __floordiv__(self, other): return self.bvudiv(other)
+    def __floordiv__(self, other):
+        """TODO: Implement this function"""
+        pass
     def __mod__(self, other): return self.bvurem(other)
 
     def __eq__(self, other): return self.bveq(other)
@@ -387,13 +359,6 @@ class BitVector(AbstractBitVector):
     def as_bool_list(self):
         return [bool(x) for x in self.bits()]
 
-    def repeat(self, r):
-        r = int(r)
-        if r <= 0:
-            raise ValueError()
-
-        return type(self).unsized_t[r * self.size](r * self.bits())
-
     def sext(self, ext):
         ext = int(ext)
         if ext < 0:
@@ -416,8 +381,6 @@ class BitVector(AbstractBitVector):
     @staticmethod
     def random(width):
         return BitVector[width](random.randint(0, (1 << width) - 1))
-
-
 
 
 class NumVector(BitVector):
