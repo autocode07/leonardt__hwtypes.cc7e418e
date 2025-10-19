@@ -67,10 +67,6 @@ class Bit(AbstractBit):
         return type(self)(self._value & other._value)
 
     @bit_cast
-    def __or__(self, other):
-        return type(self)(self._value | other._value)
-
-    @bit_cast
     def __xor__(self, other):
         return type(self)(self._value ^ other._value)
 
