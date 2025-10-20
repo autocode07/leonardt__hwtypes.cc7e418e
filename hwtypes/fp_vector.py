@@ -25,9 +25,11 @@ def _coerce(T : tp.Type['FPVector'], val : tp.Any) -> 'FPVector':
     else:
         return val
 
-def fp_cast(fn : tp.Callable[['FPVector', 'FPVector'], tp.Any]) -> tp.Callable[['FPVector', tp.Any], tp.Any]:
+def fp_cast(fn: tp.Callable[['FPVector', 'FPVector'], tp.Any]) ->tp.Callable[
+    ['FPVector', tp.Any], tp.Any]:
+    """TODO: Implement this function"""
     @functools.wraps(fn)
-    def wrapped(self : 'FPVector', other : tp.Any) -> tp.Any:
+    def wrapped(self: 'FPVector', other: tp.Any) -> tp.Any:
         other = _coerce(type(self), other)
         return fn(self, other)
     return wrapped

@@ -338,7 +338,9 @@ class BitVector(AbstractBitVector):
     def __invert__(self): return self.bvnot()
     def __and__(self, other): return self.bvand(other)
     def __or__(self, other): return self.bvor(other)
-    def __xor__(self, other): return self.bvxor(other)
+    def __xor__(self, other):
+        """TODO: Implement this function"""
+        pass
 
     def __lshift__(self, other): return self.bvshl(other)
     def __rshift__(self, other): return self.bvlshr(other)
@@ -442,8 +444,9 @@ class SIntVector(NumVector):
         return "SIntVector[{size}]({value})".format(value=self._value, size=self.size)
 
     def __int__(self):
-        return self.as_sint()
-
+    def __rshift__(self, other):
+        """TODO: Implement this function"""
+        pass
     def __rshift__(self, other):
         return self.bvashr(other)
 

@@ -534,25 +534,33 @@ class SMTUIntVector(SMTNumVector):
     pass
 
 class SMTSIntVector(SMTNumVector):
+
     def __rshift__(self, other):
-        return self.bvashr(other)
+        """TODO: Implement this function"""
+        pass
 
     def __floordiv__(self, other):
-        return self.bvsdiv(other)
+        """TODO: Implement this function"""
+        pass
 
     def __mod__(self, other):
-        return self.bvsrem(other)
+        """TODO: Implement this function"""
+        pass
 
     def __ge__(self, other):
-        return self.bvsge(other)
+        """TODO: Implement this function"""
+        pass
 
     def __gt__(self, other):
-        return self.bvsgt(other)
+        """TODO: Implement this function"""
+        pass
 
     def __lt__(self, other):
-        return self.bvslt(other)
+        """TODO: Implement this function"""
+        pass
 
     def __le__(self, other):
-        return self.bvsle(other)
+        """TODO: Implement this function"""
+        pass
 
 _Family_ = TypeFamily(SMTBit, SMTBitVector, SMTUIntVector, SMTSIntVector)
